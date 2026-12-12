@@ -1,0 +1,721 @@
+/* ==========================================================================
+   عطار بلد — صفحهٔ «سفر در زمان و تور مجازی باغ»
+   همهٔ رنگ‌ها از توکن‌های فاز ۲ می‌آیند؛ هیچ مقدار خامی این‌جا نیست.
+   ========================================================================== */
+
+/* ── قهرمان ───────────────────────────────────────────────────────────── */
+.ah-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ab-green-deep);
+  color: var(--ab-white);
+  padding-block: clamp(36px, 5vw, 76px) clamp(24px, 3vw, 40px);
+}
+.ah-hero__glow {
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-end: -12%;
+  width: 68%;
+  height: 150%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ab-gold) 30%, transparent), transparent 72%);
+  pointer-events: none;
+}
+.ah-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.ah-hero .ab-eyebrow { color: var(--ab-gold); }
+.ah-hero h1 {
+  color: var(--ab-white);
+  font-size: clamp(30px, 4.4vw, 54px);
+  line-height: 1.2;
+  margin-block: var(--ab-sp-3);
+}
+.ah-hero h1 em { font-style: normal; color: var(--ab-gold); }
+.ah-hero__lead {
+  max-width: 54ch;
+  color: color-mix(in srgb, var(--ab-white) 78%, transparent);
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: var(--ab-lh-loose);
+}
+.ah-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ab-sp-3); margin-block-start: var(--ab-sp-5); }
+.ah-btn-light {
+  --ab-btn-bg: transparent;
+  --ab-btn-ink: var(--ab-white);
+  --ab-btn-border: color-mix(in srgb, var(--ab-white) 34%, transparent);
+}
+.ah-btn-light:hover {
+  background: color-mix(in srgb, var(--ab-white) 10%, transparent);
+  border-color: var(--ab-gold);
+  color: var(--ab-white);
+}
+.ah-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-sp-5);
+  margin: var(--ab-sp-6) 0 0;
+  padding: var(--ab-sp-4) 0 0;
+  list-style: none;
+  border-block-start: 1px solid color-mix(in srgb, var(--ab-white) 16%, transparent);
+}
+.ah-hero__stats strong {
+  display: block;
+  font-family: var(--ab-font-head);
+  font-size: var(--ab-fs-xl);
+  color: var(--ab-gold);
+  line-height: 1.2;
+}
+.ah-hero__stats span { font-size: var(--ab-fs-xs); color: color-mix(in srgb, var(--ab-white) 66%, transparent); }
+
+/* نشان زمان — عقربهٔ آفتاب و سرو */
+.ah-hero__art { position: relative; display: grid; place-items: center; }
+.ah-dial { width: min(100%, 420px); height: auto; color: color-mix(in srgb, var(--ab-gold) 70%, transparent); }
+.ah-dial__halo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ab-gold) 34%, transparent);
+  stroke-width: 1;
+}
+.ah-dial__halo--2 { stroke-dasharray: 1 8; opacity: 0.7; }
+.ah-dial__spin {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: ahSpin 110s linear infinite;
+}
+.ah-dial__dash {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ab-gold) 26%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 12;
+}
+.ah-dial__dot { fill: var(--ab-gold); opacity: 0.8; }
+.ah-dial__core {
+  fill: color-mix(in srgb, var(--ab-gold) 9%, transparent);
+  stroke: color-mix(in srgb, var(--ab-gold) 42%, transparent);
+  stroke-width: 1;
+}
+.ah-dial__core--in { fill: none; stroke-dasharray: 1 6; opacity: 0.7; }
+.ah-dial__cypress { fill: color-mix(in srgb, var(--ab-green-soft) 82%, transparent); }
+.ah-dial__trunk { stroke: color-mix(in srgb, var(--ab-green-soft) 70%, transparent); stroke-width: 2; stroke-linecap: round; }
+.ah-dial__sun { fill: var(--ab-gold); }
+.ah-dial__rays { stroke: var(--ab-gold); stroke-width: 1.4; stroke-linecap: round; opacity: 0.8; }
+.ah-dial__arc { fill: none; stroke: color-mix(in srgb, var(--ab-gold) 50%, transparent); stroke-width: 1; stroke-linecap: round; }
+.ah-hero__seal {
+  position: absolute;
+  inset-block-end: 4%;
+  inset-inline-start: 2%;
+  font-size: 11px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ab-white) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 30%, transparent);
+  border-radius: var(--ab-r-pill);
+  padding: 7px 14px;
+  background: color-mix(in srgb, var(--ab-green-deep) 72%, transparent);
+  backdrop-filter: blur(4px);
+}
+@keyframes ahSpin { to { transform: rotate(360deg); } }
+
+.ah-hero__strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-sp-3);
+  margin-block-start: clamp(24px, 4vw, 48px);
+  padding-block-start: var(--ab-sp-4);
+  border-block-start: 1px solid color-mix(in srgb, var(--ab-white) 14%, transparent);
+  overflow: hidden;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ab-white) 52%, transparent);
+  white-space: nowrap;
+}
+.ah-hero__strip i { flex: 0 0 auto; width: 4px; height: 4px; border-radius: 50%; background: var(--ab-gold); opacity: 0.6; }
+.ah-hero__strip span { flex: 0 0 auto; }
+
+/* ── ساختار بخش‌ها ────────────────────────────────────────────────────── */
+.ah-section { padding-block: clamp(44px, 6vw, 84px); scroll-margin-top: calc(var(--ab-header-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.ah-section--tight { padding-block: clamp(28px, 4vw, 48px); }
+.ah-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ab-sp-4);
+  flex-wrap: wrap;
+  margin-block-end: var(--ab-sp-6);
+}
+.ah-head h2 { font-size: var(--ab-fs-2xl); margin-block: var(--ab-sp-2) var(--ab-sp-2); }
+.ah-head p { color: var(--ab-ink-muted); font-size: var(--ab-fs-sm); max-width: 68ch; }
+.ah-head__badge {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 18px;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-lg);
+  background: var(--ab-white);
+  box-shadow: var(--ab-shadow-xs);
+}
+.ah-head__badge b { font-family: var(--ab-font-head); font-size: var(--ab-fs-lg); color: var(--ab-green); }
+.ah-head__badge span { font-size: 11px; color: var(--ab-ink-muted); }
+
+/* ── خط زمان ──────────────────────────────────────────────────────────── */
+.ah-track-wrap { position: relative; margin-inline: calc(var(--ab-gutter) * -1); padding-inline: var(--ab-gutter); }
+.ah-track {
+  position: relative;
+  display: flex;
+  gap: var(--ab-sp-1);
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.ah-track::-webkit-scrollbar { display: none; }
+.ah-track::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 27px;
+  inset-inline: 22px;
+  height: 1px;
+  background: var(--ab-line-strong);
+}
+.ah-stop {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 116px;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 0 10px 8px;
+  border: 0;
+  border-radius: var(--ab-r-md);
+  background: none;
+  color: var(--ab-ink-muted);
+  font: inherit;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: color var(--ab-dur-2) var(--ab-ease), background var(--ab-dur-2) var(--ab-ease);
+}
+.ah-stop:hover { background: var(--ab-cream-deep); color: var(--ab-green); }
+.ah-stop:focus-visible { outline: 2px solid var(--ab-green); outline-offset: 2px; }
+.ah-stop__year { font-size: 11px; letter-spacing: 0.02em; color: var(--ab-ink-muted); }
+.ah-stop__dot {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--ab-line-strong);
+  background: var(--ab-cream);
+  transition: background var(--ab-dur-2) var(--ab-ease), border-color var(--ab-dur-2) var(--ab-ease), box-shadow var(--ab-dur-2) var(--ab-ease);
+}
+.ah-stop__name { font-size: 12.5px; font-weight: var(--ab-fw-medium); }
+.ah-stop.is-active { color: var(--ab-green); }
+.ah-stop.is-active .ah-stop__dot {
+  background: var(--ab-gold);
+  border-color: var(--ab-gold);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ab-gold) 24%, transparent);
+}
+.ah-stop.is-active .ah-stop__name { font-weight: var(--ab-fw-bold); }
+
+/* کارت دوره */
+.ah-era-card {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-xl);
+  background: var(--ab-white);
+  box-shadow: var(--ab-shadow-md);
+  min-height: 300px;
+}
+.ah-era-card.is-swap .ah-era-card__body > * { animation: ahFadeUp var(--ab-dur-3) var(--ab-ease) both; }
+.ah-era-card.is-swap .ah-era-card__body > *:nth-child(2) { animation-delay: 40ms; }
+.ah-era-card.is-swap .ah-era-card__body > *:nth-child(3) { animation-delay: 80ms; }
+.ah-era-card.is-swap .ah-era-card__body > *:nth-child(4) { animation-delay: 110ms; }
+@keyframes ahFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.ah-era-card__emblem {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--ab-sp-3);
+  padding: var(--ab-sp-5);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--ab-gold) 30%, transparent), transparent 62%),
+    var(--ab-green-deep);
+  color: var(--ab-white);
+}
+.ah-era-card__emblem::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 26%, transparent);
+  border-radius: 120px 120px 18px 18px;
+  pointer-events: none;
+}
+.ah-era-card__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 40%, transparent);
+  background: color-mix(in srgb, var(--ab-gold) 12%, transparent);
+  color: var(--ab-gold);
+}
+.ah-era-card__icon svg { width: 40px; height: 40px; }
+.ah-era-card__ghost {
+  position: relative;
+  font-family: var(--ab-font-head);
+  font-size: clamp(26px, 3vw, 34px);
+  color: color-mix(in srgb, var(--ab-white) 88%, transparent);
+  line-height: 1.1;
+  text-align: center;
+}
+.ah-era-card__step {
+  position: relative;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--ab-gold) 82%, transparent);
+}
+.ah-era-card__body {
+  display: grid;
+  gap: var(--ab-sp-4);
+  align-content: start;
+  padding: clamp(20px, 3vw, 34px);
+}
+.ah-era-card__top { display: flex; align-items: baseline; gap: var(--ab-sp-3); flex-wrap: wrap; }
+.ah-era-card__top h3 { font-size: var(--ab-fs-xl); }
+.ah-era-card__date {
+  font-size: 11.5px;
+  font-weight: var(--ab-fw-semibold);
+  color: var(--ab-gold-ink);
+  background: var(--ab-gold-tint);
+  border-radius: var(--ab-r-pill);
+  padding: 3px 10px;
+}
+.ah-era-card__lead { color: var(--ab-ink-muted); font-size: var(--ab-fs-sm); line-height: var(--ab-lh-loose); }
+.ah-era-card__facts { display: grid; gap: var(--ab-sp-2); margin: 0; padding: 0; list-style: none; }
+.ah-era-card__facts li {
+  position: relative;
+  padding-inline-start: var(--ab-sp-5);
+  font-size: var(--ab-fs-sm);
+  line-height: 1.85;
+  color: var(--ab-ink);
+}
+.ah-era-card__facts li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.62em;
+  inset-inline-start: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ab-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ab-gold) 18%, transparent);
+}
+.ah-era-card__plants { display: flex; flex-wrap: wrap; gap: var(--ab-sp-2); align-items: center; }
+.ah-era-card__plants > span { font-size: 11px; color: var(--ab-ink-muted); }
+.ah-plant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-pill);
+  background: var(--ab-cream);
+  color: var(--ab-green);
+  font-size: 12px;
+  transition: border-color var(--ab-dur-2) var(--ab-ease), background var(--ab-dur-2) var(--ab-ease);
+}
+.ah-plant-chip:hover { border-color: var(--ab-gold); background: var(--ab-gold-tint); }
+.ah-plant-chip svg { width: 13px; height: 13px; color: var(--ab-gold-ink); }
+.ah-era-card__source {
+  margin: 0;
+  padding-block-start: var(--ab-sp-3);
+  border-block-start: 1px dashed var(--ab-line-strong);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--ab-ink-muted);
+}
+
+.ah-era-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-sp-3);
+  flex-wrap: wrap;
+  margin-block-start: var(--ab-sp-4);
+}
+.ah-era-nav { display: flex; gap: var(--ab-sp-2); }
+.ah-round {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--ab-line-strong);
+  background: var(--ab-white);
+  color: var(--ab-green);
+  cursor: pointer;
+  transition: background var(--ab-dur-2) var(--ab-ease), border-color var(--ab-dur-2) var(--ab-ease);
+}
+.ah-round:hover { background: var(--ab-green-tint); border-color: var(--ab-green); }
+.ah-round:focus-visible { outline: 2px solid var(--ab-green); outline-offset: 2px; }
+.ah-round svg { width: 18px; height: 18px; }
+
+.ah-3d {
+  margin-block-start: var(--ab-sp-5);
+  padding: var(--ab-sp-4);
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 26%, transparent);
+  border-radius: var(--ab-r-xl);
+  background: var(--ab-green-deep);
+}
+
+/* ── تور باغ ──────────────────────────────────────────────────────────── */
+.ah-garden { background: var(--ab-white); border-block: 1px solid var(--ab-line); }
+.ah-tour {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.ah-tour__map {
+  position: relative;
+  padding: 10px;
+  border-radius: var(--ab-r-xl);
+  background: var(--ab-green-deep);
+  box-shadow: var(--ab-shadow-lg);
+}
+.ah-map { display: block; width: 100%; height: auto; border-radius: calc(var(--ab-r-xl) - 6px); }
+.ah-map__bg { fill: color-mix(in srgb, var(--ab-green-deep) 86%, var(--ab-green)); }
+.ah-map__wall { fill: none; stroke: color-mix(in srgb, var(--ab-gold) 42%, transparent); stroke-width: 1.5; }
+.ah-map__channel {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ab-green-soft) 52%, transparent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+.ah-map__bed rect {
+  fill: color-mix(in srgb, var(--ab-green) 58%, transparent);
+  stroke: color-mix(in srgb, var(--ab-gold) 26%, transparent);
+  stroke-width: 1;
+  transition: fill var(--ab-dur-3) var(--ab-ease), stroke var(--ab-dur-3) var(--ab-ease);
+}
+.ah-map__bed.is-lit rect {
+  fill: color-mix(in srgb, var(--ab-green) 40%, var(--ab-gold) 14%);
+  stroke: var(--ab-gold);
+  stroke-width: 2;
+}
+.ah-map__row { fill: none; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.1 17; opacity: 0.8; }
+.ah-map__row--mint { stroke: var(--ab-green-soft); }
+.ah-map__row--rose { stroke: color-mix(in srgb, var(--ab-gold) 62%, var(--ab-danger)); }
+.ah-map__row--lav { stroke: color-mix(in srgb, var(--ab-green-soft) 55%, var(--ab-white)); }
+.ah-map__row--saffron { stroke: var(--ab-gold); }
+.ah-map__trees path { fill: color-mix(in srgb, var(--ab-green-soft) 42%, transparent); }
+.ah-map__trees path + path { fill: none; stroke: color-mix(in srgb, var(--ab-green-soft) 60%, transparent); stroke-width: 1.4; stroke-linecap: round; }
+.ah-map__pool rect {
+  fill: url(#ahPool);
+  stroke: color-mix(in srgb, var(--ab-gold) 55%, transparent);
+  stroke-width: 1.4;
+  transition: stroke var(--ab-dur-3) var(--ab-ease);
+}
+.ah-map__pool-in { fill: none; stroke: color-mix(in srgb, var(--ab-white) 34%, transparent); stroke-width: 1; }
+.ah-map__fountain { fill: color-mix(in srgb, var(--ab-white) 70%, transparent); }
+.ah-map__fountain-lines { stroke: color-mix(in srgb, var(--ab-white) 48%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.ah-map__pavilion path { fill: none; stroke: color-mix(in srgb, var(--ab-gold) 58%, transparent); stroke-width: 1.6; stroke-linecap: round; }
+.ah-map__gate path { fill: none; stroke: color-mix(in srgb, var(--ab-gold) 62%, transparent); stroke-width: 1.8; stroke-linecap: round; }
+.ah-map__stars circle { fill: var(--ab-gold); opacity: 0.5; }
+.ah-map__pool.is-lit rect { stroke: var(--ab-gold); stroke-width: 2.4; }
+
+.ah-hot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ab-white) 82%, transparent);
+  background: var(--ab-gold);
+  color: var(--ab-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: var(--ab-fw-bold);
+  cursor: pointer;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ab-ink) 60%, transparent);
+  transition: transform var(--ab-dur-2) var(--ab-ease), background var(--ab-dur-2) var(--ab-ease), box-shadow var(--ab-dur-2) var(--ab-ease);
+}
+.ah-hot:hover { transform: translate(-50%, -50%) scale(1.1); }
+.ah-hot:focus-visible { outline: 2px solid var(--ab-white); outline-offset: 3px; }
+.ah-hot.is-active {
+  background: var(--ab-white);
+  color: var(--ab-green);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ab-gold) 34%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--ab-ink) 60%, transparent);
+}
+.ah-hot.is-active::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 70%, transparent);
+  animation: ahPulse 2.4s var(--ab-ease) infinite;
+  pointer-events: none;
+}
+@keyframes ahPulse {
+  0% { transform: scale(0.82); opacity: 0.9; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+.ah-map__hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ab-white) 58%, transparent);
+}
+
+/* پنل تور */
+.ah-tour__panel {
+  display: grid;
+  gap: var(--ab-sp-4);
+  align-content: start;
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-xl);
+  background: var(--ab-cream);
+  box-shadow: var(--ab-shadow-sm);
+}
+.ah-tour__top { display: flex; align-items: center; justify-content: space-between; gap: var(--ab-sp-3); }
+.ah-tour__count { font-size: 11.5px; color: var(--ab-ink-muted); }
+.ah-tour__bar { height: 3px; border-radius: 2px; background: var(--ab-line); overflow: hidden; }
+.ah-tour__bar span {
+  display: block;
+  height: 100%;
+  width: 16.6%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ab-gold), color-mix(in srgb, var(--ab-gold) 55%, var(--ab-green)));
+  transition: width var(--ab-dur-3) var(--ab-ease);
+}
+.ah-tour__panel h3 { font-size: var(--ab-fs-lg); margin: 0; }
+.ah-tour__panel p { font-size: var(--ab-fs-sm); line-height: var(--ab-lh-loose); color: var(--ab-ink-muted); margin: 0; }
+.ah-tour__fact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ab-sp-3);
+  padding: var(--ab-sp-3);
+  border-radius: var(--ab-r-md);
+  background: var(--ab-gold-tint);
+  color: var(--ab-gold-ink);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.ah-tour__fact svg { width: 18px; height: 18px; color: var(--ab-gold-ink); }
+.ah-tour__plants { display: flex; flex-wrap: wrap; gap: var(--ab-sp-2); }
+.ah-tour__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--ab-sp-2); margin-block-start: auto; padding-block-start: var(--ab-sp-2); }
+.ah-tour__nav .ab-btn { flex: 1 1 auto; }
+
+/* نوار فرآیند */
+.ah-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ab-sp-3);
+  margin: var(--ab-sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ah-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ab-sp-3);
+  align-items: start;
+  padding: var(--ab-sp-4);
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-lg);
+  background: var(--ab-cream);
+}
+.ah-steps__n {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ab-green);
+  color: var(--ab-white);
+  font-size: 12px;
+  font-weight: var(--ab-fw-bold);
+}
+.ah-steps b { display: block; font-size: var(--ab-fs-sm); margin-block-end: 2px; }
+.ah-steps span { font-size: 12px; color: var(--ab-ink-muted); line-height: 1.75; }
+
+/* ── کتابخانهٔ گیاهان ─────────────────────────────────────────────────── */
+.ah-plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  gap: var(--ab-sp-4);
+}
+.ah-plant {
+  display: grid;
+  gap: var(--ab-sp-2);
+  align-content: start;
+  padding: var(--ab-sp-5);
+  color: var(--ab-ink);
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-r-lg);
+  background: var(--ab-white);
+  transition: border-color var(--ab-dur-2) var(--ab-ease), box-shadow var(--ab-dur-2) var(--ab-ease), transform var(--ab-dur-2) var(--ab-ease);
+}
+.ah-plant:hover { border-color: var(--ab-gold); box-shadow: var(--ab-shadow-sm); transform: translateY(-2px); }
+.ah-plant__era {
+  justify-self: start;
+  font-size: 10.5px;
+  color: var(--ab-gold-ink);
+  background: var(--ab-gold-tint);
+  border-radius: var(--ab-r-pill);
+  padding: 3px 9px;
+}
+.ah-plant h3 { font-size: var(--ab-fs-md); margin: var(--ab-sp-1) 0 0; }
+.ah-plant__latin { font-size: 11px; direction: ltr; text-align: right; color: var(--ab-ink-muted); font-style: italic; }
+.ah-plant p { font-size: 12.5px; line-height: 1.8; color: var(--ab-ink-muted); margin: 0; }
+.ah-plant__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-block-start: var(--ab-sp-2);
+  font-size: 12px;
+  font-weight: var(--ab-fw-semibold);
+  color: var(--ab-green);
+}
+.ah-plant__link:hover { color: var(--ab-gold-ink); }
+.ah-plant__link svg { width: 14px; height: 14px; }
+
+/* ── منابع ────────────────────────────────────────────────────────────── */
+.ah-sources {
+  background: var(--ab-green-deep);
+  color: var(--ab-white);
+  position: relative;
+  overflow: hidden;
+}
+.ah-sources::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -40%;
+  inset-inline-start: -10%;
+  width: 55%;
+  height: 160%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ab-gold) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.ah-sources__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.ah-sources .ab-eyebrow { color: var(--ab-gold); }
+.ah-sources h2 { color: var(--ab-white); font-size: var(--ab-fs-2xl); margin-block: var(--ab-sp-2); }
+.ah-sources__lead { color: color-mix(in srgb, var(--ab-white) 76%, transparent); font-size: var(--ab-fs-sm); line-height: var(--ab-lh-loose); }
+.ah-sources__note {
+  margin-block-start: var(--ab-sp-4);
+  padding-inline-start: var(--ab-sp-4);
+  border-inline-start: 2px solid var(--ab-gold);
+  font-size: 12px;
+  line-height: 1.9;
+  color: color-mix(in srgb, var(--ab-white) 62%, transparent);
+}
+.ah-source-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ah-source-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ab-sp-3);
+  padding-block: var(--ab-sp-3);
+  border-block-end: 1px solid color-mix(in srgb, var(--ab-white) 14%, transparent);
+}
+.ah-source-list li:first-child { padding-block-start: 0; }
+.ah-source-list li:last-child { border-block-end: 0; }
+.ah-source-list b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 40%, transparent);
+  color: var(--ab-gold);
+  font-size: 11.5px;
+  font-weight: var(--ab-fw-semibold);
+}
+.ah-source-list strong { display: block; font-size: var(--ab-fs-sm); font-weight: var(--ab-fw-semibold); color: var(--ab-white); }
+.ah-source-list span { font-size: 11.5px; color: color-mix(in srgb, var(--ab-white) 58%, transparent); }
+
+/* ── فراخوان ──────────────────────────────────────────────────────────── */
+.ah-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-sp-5);
+  flex-wrap: wrap;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--ab-gold) 34%, transparent);
+  border-radius: var(--ab-r-xl);
+  background:
+    radial-gradient(circle at 88% 20%, color-mix(in srgb, var(--ab-gold) 22%, transparent), transparent 60%),
+    var(--ab-gold-tint);
+}
+.ah-cta h2 { font-size: var(--ab-fs-2xl); margin-block: var(--ab-sp-2); }
+.ah-cta p { color: var(--ab-ink-muted); font-size: var(--ab-fs-sm); max-width: 52ch; }
+.ah-cta__actions { display: flex; flex-wrap: wrap; gap: var(--ab-sp-3); }
+
+/* ── پدیدارشدن هنگام اسکرول ───────────────────────────────────────────── */
+.ah-reveal.is-in { animation: ahRise 0.62s var(--ab-ease) both; }
+@keyframes ahRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ── واکنش‌گرا ────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .ah-hero__grid { grid-template-columns: 1fr; }
+  .ah-hero__art { order: -1; justify-items: start; }
+  .ah-dial { width: min(72vw, 300px); }
+  .ah-hero__seal { inset-block-end: 0; inset-inline-start: auto; inset-inline-end: 0; }
+  .ah-era-card { grid-template-columns: 210px 1fr; }
+  .ah-tour { grid-template-columns: 1fr; }
+  .ah-sources__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ah-era-card { grid-template-columns: 1fr; }
+  .ah-era-card__emblem { padding: var(--ab-sp-4); grid-auto-flow: column; justify-content: start; justify-items: start; }
+  .ah-era-card__emblem::before { inset: 10px; border-radius: var(--ab-r-lg); }
+  .ah-era-card__icon { width: 60px; height: 60px; }
+  .ah-era-card__icon svg { width: 30px; height: 30px; }
+  .ah-era-card__ghost { font-size: var(--ab-fs-lg); }
+  .ah-era-card__step { margin-inline-start: auto; }
+  .ah-steps { grid-template-columns: 1fr; }
+  .ah-hero__strip { display: none; }
+}
+@media (max-width: 520px) {
+  .ah-head { align-items: flex-start; }
+  .ah-head__badge { padding: 7px 14px; }
+  .ah-stop { min-width: 100px; }
+  .ah-hot { width: 34px; height: 34px; font-size: 13px; }
+  .ah-tour__panel { padding: var(--ab-sp-4); }
+  .ah-cta { flex-direction: column; align-items: flex-start; }
+  .ah-cta__actions { width: 100%; }
+  .ah-cta__actions .ab-btn { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-dial__spin { animation: none; }
+  .ah-hot.is-active::after { animation: none; }
+  .ah-reveal.is-in { animation: none; }
+  .ah-era-card.is-swap .ah-era-card__body > * { animation: none; }
+}
